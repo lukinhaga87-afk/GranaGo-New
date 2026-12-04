@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-forest-950: #052e16;
+  --color-forest-900: #0B3B2B;
+  --color-forest-800: #14532D;
+  --color-forest-700: #166534;
+  --color-emerald-brand: #16A34A;
+  --color-emerald-soft: #ECFDF5;
+  --color-gold-500: #D4AF37;
+  --color-gold-400: #F59E0B;
+  --color-gold-100: #FEF3C7;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #f3f7f4;
+    color: #0f172a;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@keyframes grana-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes grana-pop {
+  0% {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-grana-float {
+  animation: grana-float 4s ease-in-out infinite;
+}
+
+.animate-grana-pop {
+  animation: grana-pop 0.25s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

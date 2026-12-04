@@ -1,0 +1,31 @@
+# GRANA GO — Netlify Frontend Build & SPA Configuration
+# IMPORTANT: GRANA GO includes a stateful Node/Express backend (server.ts) with SQLite
+# persistence and receipt storage. When publishing the frontend on Netlify:
+#   1. Host the Node/Express backend on a persistent host (with mounted volumes for
+#      DATABASE_PATH and RECEIPTS_DIR), OR migrate persistence to a managed database.
+#   2. Configure the /api/* reverse proxy below with your backend URL (or set
+#      VITE_API_BASE_URL in Netlify environment variables).
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(self), microphone=(), geolocation=()"
+
+# Reverse proxy template for hosted Node/Express backend (uncomment and set your backend URL):
+# [[redirects]]
+#   from = "/api/*"
+#   to = "https://SEU-BACKEND-PERSISTENTE.exemplo.com/api/:splat"
+#   status = 200
+#   force = true
+
+# SPA client-side routing fallback
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
