@@ -131,6 +131,40 @@ const app = express();
 app.disable('x-powered-by');
 app.set('trust proxy', 1);
 
+// Strict CORS allowlist for the Netlify frontend.
+// Set CORS_ORIGINS to the exact frontend origin(s), comma-separated, in Render.
+const allowedCorsOrigins = new Set(
+  String(process.env.CORS_ORIGINS || '')
+    .split(',')
+    .map((value) => value.trim().replace(/\/$/, ''))
+    .filter(Boolean),
+);
+
+app.use((req: Request, res: Response, next: NextFunction) => {
+  const origin = String(req.headers.origin || '').replace(/\/$/, '');
+  res.vary('Origin');
+
+  if (origin) {
+    if (!allowedCorsOrigins.has(origin)) {
+      res.status(403).json({ error: 'Origem não autorizada.' });
+      return;
+    }
+
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Access-Control-Allow-Credentials', 'true');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With');
+    res.setHeader('Access-Control-Max-Age', '600');
+  }
+
+  if (req.method === 'OPTIONS') {
+    res.status(204).end();
+    return;
+  }
+
+  next();
+});
+
 // Baseline HTTP security headers (iframe-compatible)
 app.use((_req: Request, res: Response, next: NextFunction) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
